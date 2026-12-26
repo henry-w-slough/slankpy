@@ -14,7 +14,7 @@ class Window:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 self.is_running = False
-
+        
         pygame.display.flip()
         self._clock.tick(self._max_fps)
 
@@ -22,6 +22,15 @@ class Window:
     def __init__(self, width: int, height: int, max_fps: int = 60, vsync: bool = False, log: log.Log = log.Log("SlankPy::Window")) -> None:
         
         self._log = log
+
+        pygame.init()
+
+        pygame.display.gl_set_attribute(pygame.GL_CONTEXT_MAJOR_VERSION, 3)
+        pygame.display.gl_set_attribute(pygame.GL_CONTEXT_MINOR_VERSION, 3)
+        pygame.display.gl_set_attribute(
+            pygame.GL_CONTEXT_PROFILE_MASK,
+            pygame.GL_CONTEXT_PROFILE_CORE,
+        )
 
         #flags are necessary for gl use
         self._screen = pygame.display.set_mode((width, height), pygame.OPENGL | pygame.DOUBLEBUF, vsync=vsync)
@@ -33,7 +42,7 @@ class Window:
 
         self.is_running = True
 
-        self._context = moderngl.create_context()
+        self._context = moderngl.create_context(require=330)
 
 
     @property

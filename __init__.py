@@ -1,6 +1,9 @@
 from .engine.window import Window
-from .engine.core.shaders import ShaderProgram, VertexShader, FragmentShader, ColorType
+from .engine.renderer import Renderer
 
-from .game_object import GameObject
+from .engine.core.material import Material, Uniform
+from .engine.core.transform import Transform, Quaternion
+from .engine.core.mesh import Mesh
+
 
 from . import log
