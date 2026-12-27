@@ -3,7 +3,7 @@ from enum import Enum
 from typing import Any, cast
 import numpy
 import struct
-from ... import log
+from .. import log
 
 
 #using enum for uniform values removes

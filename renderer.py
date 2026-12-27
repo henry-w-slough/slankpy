@@ -49,8 +49,13 @@ class Renderer:
         vao.render(mode=mode.value)
 
 
-    def __init__(self, context: moderngl.Context) -> None:
+    def __init__(self) -> None:
 
-        self._context = context
+        self._context = moderngl.get_context()
 
         self.background_color: tuple[int, int, int] = (0, 0, 0)
+
+
+    @property
+    def context(self) -> moderngl.Context:
+        return self._context

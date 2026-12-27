@@ -41,14 +41,7 @@ class Window:
         self._max_fps: int = max_fps
 
         self.is_running = True
-
-        self._context = moderngl.create_context(require=330)
-
-
-    @property
-    def context(self) -> moderngl.Context:
-        return self._context
-
+    
 
     def set_icon(self, icon_path: str) -> None:
         path = Path(icon_path)
@@ -70,6 +63,11 @@ class Window:
             return
 
         pygame.display.set_icon(icon)
+
+
+    @property
+    def delta_time(self) -> float:
+        return self._clock.get_time() / 1000.0
 
 
     @property

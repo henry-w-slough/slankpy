@@ -11,20 +11,21 @@ class Mesh:
     def __init__(self, context: moderngl.Context, vertices: numpy.typing.NDArray, indices: numpy.typing.NDArray | None = None) -> None:
 
         self._vertices = numpy.ascontiguousarray(vertices, dtype=numpy.float32)
-        self._indices: numpy.typing.NDArray | None = numpy.ascontiguousarray(indices) if indices != None else None
+        self._indices: numpy.typing.NDArray | None = None
 
         #for future, this should be changed for a generally more efficient way
         #of vbo organization
         self._vbo = context.buffer(self._vertices.tobytes())
 
         self._ibo: moderngl.Buffer | None = None
-        if self._indices != None: 
+        if indices is not None:
+            self._indices = numpy.ascontiguousarray(indices, dtype=numpy.uint32)
             self._ibo = context.buffer(self._indices.tobytes())
 
 
     @property
     def index_element_size(self) -> int:
-        if self._indices == None:
+        if self._indices is None:
             return 0
         #the size of an element in the array = the size of the element in the buffer
         return int(self._indices.dtype.itemsize)
