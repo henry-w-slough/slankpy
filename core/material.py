@@ -11,17 +11,20 @@ from .. import log
 class Uniform(Enum):
     Color = "u_color"
     Model = "u_model"
+    ProjectionView = "u_projection_view"
+
 
 
 VERTEX_SHADER_TEMPLATE = """
     #version 330
 
     uniform mat4 u_model;
+    uniform mat4 u_projection_view;
 
     in vec3 in_position;
 
     void main() {
-        gl_Position = u_model * vec4(in_position, 1.0);
+        gl_Position = u_projection_view * u_model * vec4(in_position, 1.0);
     }
 """
 
@@ -86,7 +89,11 @@ class Material:
     def set_uniform(self, name: str, value: Any) -> None:
 
         try:
-            self._program[name] = value
+            if isinstance(value, numpy.ndarray) and value.size == 16:
+                matrix = numpy.ascontiguousarray(value.reshape(4, 4).T, dtype=numpy.float32)
+                self.get_uniform(name).write(matrix.tobytes())
+            else:
+                self._program[name] = value
 
         except KeyError as exc:
             self._log.new(
@@ -114,7 +121,13 @@ class Material:
             raise
 
 
-    #specific uniform setters for the shader template rather than relying directly
-    #on a generic uniform setter function for custom shaders
+    def set_projection_view_matrix(self, value: numpy.ndarray) -> None:
+        self.set_uniform(Uniform.ProjectionView.value, value)
+
+
+    def set_model_matrix(self, value: numpy.ndarray) -> None:
+        self.set_uniform(Uniform.Model.value, value)
+
+
     def set_color(self, value: tuple[float, float, float, float]) -> None:
         self.set_uniform(Uniform.Color.value, value)

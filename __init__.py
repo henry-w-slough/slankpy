@@ -1,9 +1,10 @@
-from .engine.window import Window
-from .engine.renderer import Renderer, Mode
+from .window import Window
+from .renderer import Renderer, Mode
 
-from .engine.core.material import Material, Uniform
-from .engine.core.transform import Transform, Quaternion
-from .engine.core.mesh import Mesh
+from .core.material import Material, Uniform
+from .core.transform import Transform, Quaternion
+from .core.mesh import Mesh
+from .core.camera import Camera
 
 
 from . import log

@@ -2,7 +2,7 @@ import pygame
 from pathlib import Path
 import moderngl
 
-from .. import log
+from . import log
 
 
 class Window:
@@ -33,7 +33,7 @@ class Window:
         )
 
         #flags are necessary for gl use
-        self._screen = pygame.display.set_mode((width, height), pygame.OPENGL | pygame.DOUBLEBUF, vsync=vsync)
+        self._screen = pygame.display.set_mode((width, height), pygame.OPENGL | pygame.DOUBLEBUF | pygame.GL_DEPTH_SIZE, vsync=vsync)
         self._width: int = width
         self._height: int = height
 
