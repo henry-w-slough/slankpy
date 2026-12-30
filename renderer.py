@@ -88,7 +88,7 @@ class Renderer:
 
         self._context = moderngl.get_context()
 
-        self.background_color: tuple[int, int, int] = (0, 0, 0)
+        self.background_color: tuple[float, float, float] = (0, 0, 0)
         self._context.enable(moderngl.DEPTH_TEST)
 
         self._vao_cache: dict[VAOKey, moderngl.VertexArray] = {}
